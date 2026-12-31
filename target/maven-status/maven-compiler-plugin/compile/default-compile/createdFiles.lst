@@ -1,5 +1,7 @@
-murach\business\User.class
-murach\util\MailUtilLocal.class
 murach\email\EmailListServlet.class
 murach\data\DBUtil.class
+murach\business\User.class
+murach\service\EmailService.class
+murach\util\GoogleAppsScriptEmail.class
+murach\util\MailUtilLocal.class
 murach\data\UserDB.class

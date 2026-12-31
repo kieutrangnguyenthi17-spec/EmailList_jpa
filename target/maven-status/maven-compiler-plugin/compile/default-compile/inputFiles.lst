@@ -3,3 +3,5 @@ E:\HK1-N3\Web\Tuan7\EmailList_jpa\src\main\java\murach\data\DBUtil.java
 E:\HK1-N3\Web\Tuan7\EmailList_jpa\src\main\java\murach\data\MailUtilLocal.java
 E:\HK1-N3\Web\Tuan7\EmailList_jpa\src\main\java\murach\data\UserDB.java
 E:\HK1-N3\Web\Tuan7\EmailList_jpa\src\main\java\murach\email\EmailListServlet.java
+E:\HK1-N3\Web\Tuan7\EmailList_jpa\src\main\java\murach\service\EmailService.java
+E:\HK1-N3\Web\Tuan7\EmailList_jpa\src\main\java\murach\service\impl\GoogleAppsScriptEmail.java
