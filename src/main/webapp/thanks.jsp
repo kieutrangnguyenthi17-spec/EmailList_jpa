@@ -9,6 +9,7 @@
 </head>
 <body>
     <h1>Thanks for joining our email list</h1>
+    <p><c:out value="${message}" /></p>
     <p>Here is the information that you entered:</p>
 
     <label>Email:</label>

@@ -46,7 +46,7 @@ public class EmailListServlet extends HttpServlet {
 
             if (UserDB.emailExists(user.getEmail())) {
 
-                message = "This email address already exists.<br>"
+                message = "This email address already exists. "
                         + "Please enter another email address.";
 
             } else {
@@ -87,15 +87,16 @@ public class EmailListServlet extends HttpServlet {
                             "Cannot send registration email.", e
                     );
                 }
-            }
 
-            url = "/thanks.jsp";
+                url = "/thanks.jsp";
+
+                List<User> users = UserDB.selectUsers();
+                request.setAttribute("users", users);
+            }
 
             request.setAttribute("user", user);
             request.setAttribute("message", message);
 
-            List<User> users = UserDB.selectUsers();
-            request.setAttribute("users", users);
         }
 
         getServletContext()
