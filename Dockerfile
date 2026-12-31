@@ -10,6 +10,9 @@ RUN mvn clean package -DskipTests
 # Giai đoạn 2: Chạy ứng dụng bằng Tomcat
 FROM tomcat:9.0.123-jdk21-temurin-noble
 
+# Disable the unused shutdown listener so HTTP probes cannot reach it.
+RUN sed -i 's/<Server port="8005"/<Server port="-1"/' /usr/local/tomcat/conf/server.xml
+
 # Xóa trang ROOT mặc định của Tomcat
 RUN rm -rf /usr/local/tomcat/webapps/ROOT
 

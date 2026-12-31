@@ -77,7 +77,7 @@ public class EmailListServlet extends HttpServlet {
 
                     logEmailFailure(e, email);
 
-                } catch (IOException e) {
+                } catch (IOException | IllegalArgumentException e) {
 
                     message = "Registration successful, "
                             + "but the confirmation email "
