@@ -56,11 +56,13 @@ public class EmailListServlet extends HttpServlet {
 
                 // Send welcome email through Google Apps Script
                 try {
+                    System.out.println("[EMAIL] Sending welcome email via Google Apps Script.");
                     GoogleAppsScriptEmail.sendWelcomeEmail(
                             email,
                             firstName,
                             lastName
                     );
+                    System.out.println("[EMAIL] Google Apps Script reported success.");
 
                     message = "Registration successful! "
                             + "Please check your email.";
@@ -73,9 +75,7 @@ public class EmailListServlet extends HttpServlet {
                             + "but the confirmation email "
                             + "could not be sent.";
 
-                    getServletContext().log(
-                            "Email sending was interrupted.", e
-                    );
+                    logEmailFailure(e, email);
 
                 } catch (IOException e) {
 
@@ -83,9 +83,7 @@ public class EmailListServlet extends HttpServlet {
                             + "but the confirmation email "
                             + "could not be sent.";
 
-                    getServletContext().log(
-                            "Cannot send registration email.", e
-                    );
+                    logEmailFailure(e, email);
                 }
 
                 url = "/thanks.jsp";
@@ -102,6 +100,28 @@ public class EmailListServlet extends HttpServlet {
         getServletContext()
                 .getRequestDispatcher(url)
                 .forward(request, response);
+    }
+
+    private void logEmailFailure(Exception error, String email) {
+        String detail = String.valueOf(error.getMessage());
+        String[] sensitiveValues = {
+                System.getenv("EMAIL_SECRET"),
+                System.getenv("EMAIL_WEB_APP_URL"),
+                email
+        };
+        for (String value : sensitiveValues) {
+            if (value != null && !value.isEmpty()) {
+                detail = detail.replace(value, "[REDACTED]");
+            }
+        }
+        detail = detail.replace('\r', ' ').replace('\n', ' ');
+        if (detail.length() > 1500) {
+            detail = detail.substring(0, 1500) + "...";
+        }
+        String diagnostic = "[EMAIL] Failed: " + error.getClass().getSimpleName()
+                + ": " + detail;
+        System.err.println(diagnostic);
+        getServletContext().log(diagnostic);
     }
 
     @Override
