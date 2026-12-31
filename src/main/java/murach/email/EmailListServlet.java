@@ -10,7 +10,7 @@ import javax.servlet.http.HttpServletResponse;
 
 import murach.business.User;
 import murach.data.UserDB;
-import murach.util.GoogleAppsScriptEmail;
+import murach.service.impl.GoogleAppsScriptEmail;
 
 public class EmailListServlet extends HttpServlet {
 
